@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Astra Security | Enterprise Access & Surveillance</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Open+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        /* Exact Original Color System */
+        :root {
+            --astra-navy: #0C3658;
+            --astra-navy-deep: #072238;
+            --astra-teal: #26697D;
+            --astra-lime: #D9E990;
+            --surface-white: #FFFFFF;
+            --surface-slate: #F4F7F9; /* Deeper slate for contrast against white cards */
+            --border-subtle: rgba(12, 54, 88, 0.06); 
+            --text-dark: #0A1624;
+            --text-muted: #5A6B7C;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            
+            /* Massive SaaS Radii */
+            --radius-huge: 40px;
+            --radius-lg: 24px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100vw; overflow-x: hidden; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--surface-slate);
+            font-size: 16px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--astra-navy);
+            letter-spacing: -0.03em;
+        }
+
+        .mono-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--astra-teal);
+        }
+
+        #scroll-bar { position: fixed; top: 0; left: 0; height: 4px; width: 0%; background: linear-gradient(90deg, var(--astra-navy), var(--astra-teal), var(--astra-lime)); z-index: 2000; transition: width 0.08s linear; }
+
+        /* Floating Capsule Navigation */
+        .navbar-wrapper { position: sticky; top: 24px; z-index: 1050; padding: 0 24px; transition: all 0.3s ease; }
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border-subtle); border-radius: 100px;
+            padding: 12px 28px; box-shadow: 0 16px 40px rgba(12, 54, 88, 0.05);
+            max-width: 1200px; margin: 0 auto;
+        }
+        .navbar-brand { font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 12px; color: var(--astra-navy) !important; }
+        .navbar-toggler { padding: 8px 10px; border-radius: 8px; border: none; }
+        .navbar-toggler:focus { box-shadow: none; outline: none; }
+        
+        .nav-link { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text-muted) !important; padding: 8px 18px !important; border-radius: 100px; transition: all 0.3s ease; }
+        .nav-link:hover { color: var(--astra-navy) !important; background-color: rgba(12,54,88,0.04); }
+
+        .btn-modern {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 16px 32px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+            transition: all 0.3s var(--ease-out-expo); cursor: pointer; border: 1px solid transparent;
+        }
+        .btn-modern-primary { background-color: var(--astra-navy); color: #FFFFFF; box-shadow: 0 8px 24px rgba(12, 54, 88, 0.15); }
+        .btn-modern-primary:hover { background-color: var(--astra-teal); color: #FFFFFF; transform: translateY(-3px); box-shadow: 0 16px 32px rgba(38, 105, 125, 0.25); }
+
+        /* SaaS App Hero Layout */
+        .hero-saas {
+            padding: 160px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: -20%; left: 50%; transform: translateX(-50%);
+            width: 80vw; height: 80vw;
+            background: radial-gradient(circle, rgba(38,105,125,0.08) 0%, transparent 60%);
+            z-index: -1; pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            max-width: 900px;
+            margin-inline: auto;
+        }
+
+        .hero-lead {
+            font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 48px;
+        }
+
+        /* Floating Dashboard Graphic */
+        .hero-dashboard-mockup {
+            max-width: 1100px;
+            margin: 60px auto 0;
+            position: relative;
+            border-radius: var(--radius-huge);
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 32px 80px rgba(12, 54, 88, 0.08);
+            backdrop-filter: blur(20px);
+        }
+
+        .hero-dashboard-mockup img {
+            width: 100%;
+            height: auto;
+            border-radius: calc(var(--radius-huge) - 12px);
+            display: block;
+        }
+
+        /* The New Floating Widget Layout (Wide SaaS Cards) */
+        .widget-section {
+            padding: 80px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .saas-widget {
+            background: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-huge);
+            padding: 64px;
+            display: flex;
+            align-items: center;
+            gap: 64px;
+            margin-bottom: 40px;
+            box-shadow: 0 16px 48px rgba(12, 54, 88, 0.03);
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .saas-widget:hover {
+            box-shadow: 0 24px 64px rgba(12, 54, 88, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .saas-widget.reverse { flex-direction: row-reverse; }
+
+        .widget-content { flex: 1; }
+        .widget-media { 
+            flex: 1; 
+            border-radius: var(--radius-lg); 
+            overflow: hidden; 
+            aspect-ratio: 4/3; 
+            background: var(--surface-slate);
+            position: relative;
+        }
+
+        .widget-media img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .saas-widget:hover .widget-media img { transform: scale(1.05); }
+
+        .widget-title { font-size: clamp(2rem, 3vw, 2.5rem); margin-bottom: 20px; }
+        .widget-desc { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; }
+
+        /* Icon List inside Widgets */
+        .widget-list { list-style: none; padding: 0; margin: 0; }
+        .widget-list li {
+            display: flex; gap: 16px; margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .widget-list-icon {
+            width: 48px; height: 48px; border-radius: 16px;
+            background: rgba(38, 105, 125, 0.08); color: var(--astra-teal);
+            display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;
+        }
+        .widget-list h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+        .widget-list p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+        /* Dark Navy Backend VMS Section */
+        .backend-vms {
+            background: var(--astra-navy-deep);
+            color: #FFFFFF;
+            padding: 120px 0;
+            margin-top: 60px;
+            border-radius: var(--radius-huge) var(--radius-huge) 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .backend-vms::before {
+            content: ''; position: absolute; top: -50%; left: -20%; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(38,105,125,0.4) 0%, transparent 60%); pointer-events: none;
+        }
+
+        .backend-vms h2 { color: #FFFFFF; font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 24px; text-align: center; }
+        .backend-vms p { color: rgba(255,255,255,0.7); text-align: center; max-width: 600px; margin: 0 auto 64px; font-size: 1.1rem; }
+
+        .vms-metrics-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+            max-width: 1000px; margin: 0 auto;
+        }
+
+        .vms-metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .vms-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 3rem; font-weight: 800; color: var(--astra-lime); line-height: 1; margin-bottom: 12px; }
+        .vms-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; }
+
+        /* Floating WhatsApp Button */
+        .float-button { text-decoration: none; position: fixed; display: inline-flex; align-items: center; padding: 10px 15px 10px 10px; bottom: 30px; right: 30px; color: #fff; background-color: #25D366; border-radius: 100px; z-index: 1040; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; line-height: 1; box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35); transition: all 0.3s ease-out; }
+        .float-button:hover { background-color: #128C7E; color: #fff; transform: translateY(-4px) scale(1.04); }
+        .float-button .fa-whatsapp { font-size: 24px !important; padding-right: 8px; padding-left: 5px; }
+
+        /* Footer */
+        .modern-footer { background-color: var(--astra-navy-deep); padding: 0 0 60px; border-top: 1px solid rgba(255,255,255,0.1); color: #fff; }
+        .statutory-panel { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-left: 4px solid var(--astra-teal); border-radius: 16px; padding: 24px 32px; font-size: 0.9rem; color: rgba(255,255,255,0.6); margin: 60px auto; max-width: 1200px; }
+        .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; transition: all 0.2s ease; font-weight: 500; display: inline-block; padding: 4px 0; }
+        .footer-link:hover { color: var(--astra-teal); transform: translateX(4px); }
+
+        [data-animate] { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo); }
+        [data-animate].in-view { opacity: 1; transform: translateY(0); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1199px) {
+            .saas-widget { padding: 48px; gap: 48px; margin: 0 20px 32px; }
+        }
+
+        @media (max-width: 991px) {
+            .hero-saas { padding: 140px 20px 60px; }
+            .saas-widget, .saas-widget.reverse { flex-direction: column-reverse; padding: 40px; gap: 40px; }
+            .widget-media { width: 100%; }
+            .vms-metrics-grid { grid-template-columns: repeat(2, 1fr); padding: 0 20px; }
+            
+            .navbar-wrapper { padding: 10px 16px; }
+            .navbar-collapse { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px; margin-top: 16px; box-shadow: 0 16px 40px rgba(12, 54, 88, 0.1); }
+            .navbar-collapse .btn-modern { width: 100%; margin-top: 16px; }
+        }
+
+        @media (max-width: 767px) {
+            .hero-title { font-size: 2.5rem; }
+            .saas-widget { padding: 24px; border-radius: 24px; margin: 0 16px 24px; }
+            .widget-title { font-size: 2rem; }
+            .backend-vms { border-radius: 32px 32px 0 0; padding: 80px 0; }
+            .vms-metrics-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 575px) {
+            .float-button { bottom: 20px; right: 20px; width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
+            .float-button-label { display: none; }
+            .float-button .fa-whatsapp { font-size: 28px !important; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="scroll-bar" aria-hidden="true"></div>
+
+<!-- Floating SaaS Navbar -->
+<div class="navbar-wrapper">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-lg-3">
+            <a class="navbar-brand" href="#">
+                <img src="./assets/images/logo1.png" alt="Astra Security" style="height: 34px; width: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                <span style="display: none; width: 30px; height: 30px; align-items: center; justify-content: center;">
+                    <svg viewBox="0 0 40 36" width="30" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <polygon points="20,2 38,34 29,34 20,17 11,34 2,34" fill="#26697D"/>
+                        <polygon points="20,2 29,18 20,18" fill="#0C3658"/>
+                        <polygon points="11,34 38,34 33,26 15,26" fill="#4FA3BD"/>
+                    </svg>
+                </span>
+                <span>ASTRA SECURITY</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#access">Biometrics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#surveillance">Edge AI CCTV</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#anpr">ANPR Gates</a></li>
+                    <li class="nav-item ms-lg-4">
+                        <a href="mailto:info@astrasoft.tech" class="btn-modern btn-modern-primary">Request Site Survey</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<!-- SaaS App Hero -->
+<section class="hero-saas">
+    <div class="hero-bg-glow"></div>
+    <div class="container" data-animate>
+        <span class="mono-tag d-inline-block mb-4 px-3 py-1 rounded-pill" style="background: rgba(38,105,125,0.1);">Astrasoft Division</span>
+        <h1 class="hero-title">Unified Security. <br>Uncompromising Control.</h1>
+        <p class="hero-lead">Deploy end-to-end physical security, touchless biometric access, and AI-powered IP surveillance architectures. Engineered with certified hardware from Hikvision, Dahua, and Matrix Comsec[cite: 6].</p>
+        
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#access" class="btn-modern btn-modern-primary">Explore Hardware <i class="bi bi-arrow-down ms-2"></i></a>
+        </div>
+        
+        <!-- Floating Dashboard Graphic -->
+        <div class="hero-dashboard-mockup">
+            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=85" alt="Security Command Center">
+        </div>
+    </div>
+</section>
+
+<!-- Widget 1: Biometric Access -->
+<section class="widget-section" id="access">
+    <div class="saas-widget" data-animate>
+        <div class="widget-content">
+            <span class="mono-tag d-block mb-3">01 // Access Management</span>
+            <h2 class="widget-title">Adaptive Facial &amp; Biometric Terminals</h2>
+            <p class="widget-desc">Integrating the Matrix COSEC ARGO series to provide secure, touchless entry for corporate offices, hospitals, factories, and banking environments[cite: 7].</p>
+            
+            <ul class="widget-list">
+                <li>
+                    <div class="widget-list-icon"><i class="bi bi-person-bounding-box"></i></div>
+                    <div>
+                        <h4>Multi-Credential Verification</h4>
+                        <p>Frictionless entry utilizing Face, BLE, QR, RFID, and PIN protocols. Supports up to 50,000 enrolled users[cite: 7, 8].</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="widget-list-icon"><i class="bi bi-shield-check"></i></div>
+                    <div>
+                        <h4>Vandal &amp; Weather Proof</h4>
+                        <p>Engineered for severe conditions featuring IP65 weather ratings and IK06/IK07 tamper detection standards[cite: 7].</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="widget-media">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=85" alt="Biometric Door Controller">
+        </div>
+    </div>
+
+    <!-- Widget 2: Edge AI Cameras (Reverse Layout) -->
+    <div class="saas-widget reverse" id="surveillance" data-animate>
+        <div class="widget-content">
+            <span class="mono-tag d-block mb-3" style="color: var(--astra-lime);">02 // Video Analytics</span>
+            <h2 class="widget-title">Intelligent Edge IP Surveillance</h2>
+            <p class="widget-desc">Moving beyond passive recording. Our NDAA-compliant Project Series Bullet and Dome cameras utilize edge AI to distinguish between human and vehicle movement, virtually eliminating false alarms[cite: 9, 11].</p>
+            
+            <ul class="widget-list">
+                <li>
+                    <div class="widget-list-icon" style="background: rgba(217, 233, 144, 0.2); color: var(--astra-navy);"><i class="bi bi-camera-video"></i></div>
+                    <div>
+                        <h4>Advanced Optics &amp; True WDR</h4>
+                        <p>2MP/5MP/8MP resolutions with a 125&deg; field of view, quad-stream support, and robust metal bodies[cite: 9].</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="widget-list-icon" style="background: rgba(217, 233, 144, 0.2); color: var(--astra-navy);"><i class="bi bi-cpu"></i></div>
+                    <div>
+                        <h4>AI Tripwires &amp; Intrusion</h4>
+                        <p>Built-in analytics automatically process motion detection, physical tampering, and digital tripwire boundaries[cite: 9].</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="widget-media">
+            <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=800&q=85" alt="Bullet IP Security Camera">
+        </div>
+    </div>
+
+    <!-- Widget 3: ANPR -->
+    <div class="saas-widget" id="anpr" data-animate>
+        <div class="widget-content">
+            <span class="mono-tag d-block mb-3">03 // Perimeter Automation</span>
+            <h2 class="widget-title">ANPR Cameras &amp; Boom Barriers</h2>
+            <p class="widget-desc">Automate vehicular entry for commercial logistics hubs, gated communities, and parking facilities using high-speed Automatic Number Plate Recognition (ANPR)[cite: 10].</p>
+            
+            <ul class="widget-list">
+                <li>
+                    <div class="widget-list-icon"><i class="bi bi-car-front"></i></div>
+                    <div>
+                        <h4>Real-Time OCR Scanning</h4>
+                        <p>High-accuracy Optical Character Recognition (OCR) equipped with IR night vision ensures reliable plate capture[cite: 10].</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="widget-list-icon"><i class="bi bi-sign-stop"></i></div>
+                    <div>
+                        <h4>Anti-Tailgating Loops</h4>
+                        <p>Intelligent sensor detection prevents unauthorized multi-car entry, locking the barrier arm immediately[cite: 10].</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="widget-media">
+            <img src="https://images.unsplash.com/photo-1621501103258-3e23dd220263?auto=format&fit=crop&w=800&q=85" alt="Automated Vehicle Access">
+        </div>
+    </div>
+</section>
+
+<!-- Deep Navy Backend Section -->
+<section class="backend-vms">
+    <div class="container" data-animate>
+        <span class="mono-tag d-block mb-3 text-center" style="color: var(--astra-lime);">04 // Command Center Architecture</span>
+        <h2>Unified Video Management System (VMS)</h2>
+        <p>Scalable backend recording infrastructures designed to aggregate feeds from local edge devices into a highly secure, centralized Network Video Recorder (NVR) platform[cite: 12].</p>
+        
+        <div class="vms-metrics-grid">
+            <div class="vms-metric-card">
+                <div class="vms-val">96</div>
+                <div class="vms-lbl">Max Channel NVRs</div>
+            </div>
+            <div class="vms-metric-card">
+                <div class="vms-val">144<span style="font-size: 1.5rem;">TB</span></div>
+                <div class="vms-lbl">Max Storage Support</div>
+            </div>
+            <div class="vms-metric-card">
+                <div class="vms-val">512<span style="font-size: 1.5rem;">GB</span></div>
+                <div class="vms-lbl">Edge Fallback Sync</div>
+            </div>
+            <div class="vms-metric-card">
+                <div class="vms-val">H.265</div>
+                <div class="vms-lbl">Smart Compression</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="modern-footer">
+    <div class="container">
+        <div class="statutory-panel">
+            <strong style="color: #FFF; font-weight: 800;">Data Protection &amp; Compliance Framework:</strong> Astra Security engineers video surveillance and access control systems in alignment with local Data Protection Acts and corporate privacy mandates. We implement strict Role-Based Access Control (RBAC), encrypted credential storage, and customized NVR data-retention limits to ensure your facility's physical security protocols remain legally compliant and safeguard individual privacy.
+        </div>
+
+        <div class="row g-5 align-items-start px-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <svg viewBox="0 0 40 36" width="30" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <polygon points="20,2 38,34 29,34 20,17 11,34 2,34" fill="#26697D"/>
+                        <polygon points="20,2 29,18 20,18" fill="#0C3658"/>
+                        <polygon points="11,34 38,34 33,26 15,26" fill="#4FA3BD"/>
+                    </svg>
+                    <h5 class="fw-bold mb-0" style="font-size: 1.2rem; color: #FFF;">ASTRA SECURITY</h5>
+                </div>
+                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 24px;">Your Integration Partner for Enterprise Access Control and Surveillance (Astrasoft Division).</p>
+                <span class="mono-tag" style="color: var(--astra-teal);">WE ARE THE FUTURE!</span>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <span class="mono-tag text-uppercase d-block mb-3" style="color: var(--astra-teal);">Nairobi Headquarters</span>
+                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 8px;"><i class="bi bi-geo-alt me-2" style="color: var(--astra-teal);"></i>Western Heights, Karuna Rd</p>
+                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 8px;"><i class="bi bi-telephone me-2" style="color: var(--astra-teal);"></i><a href="tel:+254727405667" class="footer-link">+254 727 405 667</a></p>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <span class="mono-tag text-uppercase d-block mb-3" style="color: var(--astra-teal);">Direct Channels</span>
+                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 8px;"><i class="bi bi-envelope me-2" style="color: var(--astra-teal);"></i><a href="mailto:info@astrasoft.tech" class="footer-link">info@astrasoft.tech</a></p>
+                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-bottom: 8px;"><i class="bi bi-globe me-2" style="color: var(--astra-teal);"></i><a href="https://www.astrasoft.tech" target="_blank" rel="noopener" class="footer-link">www.astrasoft.tech</a></p>
+            </div>
+        </div>
+
+        <div class="pt-5 mt-5 text-center" style="border-top: 1px solid rgba(255,255,255,0.05);">
+            <p style="color: rgba(255,255,255,0.4); font-size: 0.85rem; margin: 0;">&copy; 2026 Astra Security (Astrasoft). All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a class="float-button" href="https://wa.me/254727405667" target="_blank" rel="noopener" aria-label="Chat with Astra on WhatsApp">
+  <i class="fa fa-whatsapp" aria-hidden="true"></i>
+  <span class="float-button-label">Chat with us</span>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Scroll Progress
+    const scrollBar = document.getElementById('scroll-bar');
+    window.addEventListener('scroll', () => {
+        const top = window.scrollY;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        scrollBar.style.width = (height > 0 ? (top / height) * 100 : 0) + '%';
+    }, { passive: true });
+
+    // Mobile Navbar Collapse
+    const navbarCollapseEl = document.getElementById('navbarNav');
+    if (navbarCollapseEl && window.bootstrap) {
+        navbarCollapseEl.querySelectorAll('.nav-link, .btn-modern').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992 && navbarCollapseEl.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapseEl);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+            });
+        });
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
