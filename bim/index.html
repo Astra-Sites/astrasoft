@@ -12,6 +12,15 @@
     <!-- font awesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
+    <script> 
+    function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'en'
+    }, 'google_translate_element');
+    }
+    </script>
+    <script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
+
     <style>
         :root {
             --astra-navy: #0C3658;
@@ -281,11 +290,103 @@
             .eyebrow-pill .pulse-dot { animation: none !important; }
             html { scroll-behavior: auto; }
         }
+
+
+
+       /* =========================================
+   GOOGLE TRANSLATE CUSTOM STYLING
+   ========================================= */
+
+/* 1. Position the widget cleanly (Bottom-Left to balance WhatsApp on Bottom-Right) */
+#google_translate_element {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 1040;
+}
+
+/* 2. Hide the "Powered by Google" text and logo */
+.goog-te-gadget {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0 !important; /* Hides the text nodes */
+    color: transparent !important;
+}
+
+.goog-te-gadget span {
+    display: none !important; /* Hides the Google logo */
+}
+
+/* 3. Style the dropdown select box to match your pill buttons */
+.goog-te-combo {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    color: var(--astra-navy) !important;
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 100px !important;
+    padding: 12px 38px 12px 20px !important;
+    box-shadow: 0 12px 32px rgba(12, 54, 88, 0.08) !important;
+    cursor: pointer;
+    outline: none !important;
+    transition: all 0.3s var(--ease-out-expo);
+    
+    /* Replace default browser arrow with a clean custom navy chevron */
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%230C3658' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px;
+}
+
+.goog-te-combo:hover, .goog-te-combo:focus {
+    border-color: var(--astra-teal) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(12, 54, 88, 0.14) !important;
+}
+
+/* 4. Prevent Google's top banner from pushing your sticky navbar down */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+    display: none !important;
+}
+
+body {
+    top: 0px !important;
+}
+
+/* Remove blue highlight box on translated text hover */
+.goog-text-highlight {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* 5. Mobile adjustment to match your WhatsApp button */
+@media (max-width: 575px) {
+    #google_translate_element {
+        bottom: 20px;
+        left: 20px;
+    }
+    .goog-te-combo {
+        padding: 10px 32px 10px 14px !important;
+        font-size: 0.8rem !important;
+        max-width: 145px;
+    }
+}
+
+
     </style>
 </head>
 <body>
 
 <div id="scroll-bar" aria-hidden="true"></div>
+
+<div id="google_translate_element"></div>
+
+
 
 <!-- Floating Capsule Navigation -->
 <div class="navbar-wrapper">
@@ -980,6 +1081,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
+
     // 1. Scroll Progress Bar
     const scrollBar = document.getElementById('scroll-bar');
     window.addEventListener('scroll', () => {
