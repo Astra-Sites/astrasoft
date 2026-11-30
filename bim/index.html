@@ -293,8 +293,8 @@
 
 
 
-       /* =========================================
-   GOOGLE TRANSLATE CUSTOM STYLING
+   /* =========================================
+   GOOGLE TRANSLATE CUSTOM STYLING (NAVY THEME)
    ========================================= */
 
 /* 1. Position the widget cleanly (Bottom-Left to balance WhatsApp on Bottom-Right) */
@@ -308,44 +308,51 @@
 /* 2. Hide the "Powered by Google" text and logo */
 .goog-te-gadget {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 0 !important; /* Hides the text nodes */
+    font-size: 0 !important;
     color: transparent !important;
 }
 
 .goog-te-gadget span {
-    display: none !important; /* Hides the Google logo */
+    display: none !important;
 }
 
-/* 3. Style the dropdown select box to match your pill buttons */
+/* 3. Style the dropdown select box with Navy background & White text */
 .goog-te-combo {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-size: 0.85rem !important;
     font-weight: 700 !important;
-    color: var(--astra-navy) !important;
-    background-color: rgba(255, 255, 255, 0.92) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-subtle) !important;
+    color: var(--surface-white) !important;
+    background-color: var(--astra-navy) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
     border-radius: 100px !important;
-    padding: 12px 38px 12px 20px !important;
-    box-shadow: 0 12px 32px rgba(12, 54, 88, 0.08) !important;
+    padding: 12px 40px 12px 22px !important;
+    box-shadow: 0 8px 24px rgba(12, 54, 88, 0.25) !important;
     cursor: pointer;
     outline: none !important;
     transition: all 0.3s var(--ease-out-expo);
     
-    /* Replace default browser arrow with a clean custom navy chevron */
+    /* Custom white chevron arrow */
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%230C3658' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23FFFFFF' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 16px center;
     background-size: 12px;
 }
 
+/* Hover & Focus state matching .btn-modern-primary:hover */
 .goog-te-combo:hover, .goog-te-combo:focus {
-    border-color: var(--astra-teal) !important;
+    background-color: var(--astra-teal) !important;
+    border-color: var(--astra-lime) !important;
     transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgba(12, 54, 88, 0.14) !important;
+    box-shadow: 0 12px 32px rgba(38, 105, 125, 0.35) !important;
+}
+
+/* Ensure dropdown options remain legible when opened */
+.goog-te-combo option {
+    background-color: var(--astra-navy-deep);
+    color: var(--surface-white);
+    font-weight: 600;
 }
 
 /* 4. Prevent Google's top banner from pushing your sticky navbar down */
@@ -364,16 +371,16 @@ body {
     box-shadow: none !important;
 }
 
-/* 5. Mobile adjustment to match your WhatsApp button */
+/* 5. Mobile responsiveness */
 @media (max-width: 575px) {
     #google_translate_element {
         bottom: 20px;
         left: 20px;
     }
     .goog-te-combo {
-        padding: 10px 32px 10px 14px !important;
+        padding: 10px 34px 10px 16px !important;
         font-size: 0.8rem !important;
-        max-width: 145px;
+        max-width: 155px;
     }
 }
 
